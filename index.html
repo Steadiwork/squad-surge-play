@@ -16,8 +16,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-Ocs56fI6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DLdrB4k4.css">
+    <script type="module" crossorigin src="./assets/index-ZCvhvYN-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DO9316nB.css">
   </head>
   <body class="state-menu">
     <div id="app">
@@ -58,11 +58,16 @@
           <h1><span>SQUAD</span><span class="surge">SURGE</span></h1>
         </div>
         <div class="menu-info">
-          <div class="stat"><small>LEVEL</small><b id="menu-level">1</b></div>
+          <div class="stat"><small>CONTINUE</small><b id="menu-level">1</b></div>
           <div class="stat"><small>COINS</small><b><i class="coin"></i><span id="menu-coins">0</span></b></div>
+        </div>
+        <div class="level-select" aria-label="Level select">
+          <div class="level-select-label">LEVELS</div>
+          <div id="level-grid" class="level-grid" role="list"></div>
         </div>
         <button id="btn-play" class="btn btn-play">TAP TO PLAY</button>
         <button id="btn-shop" class="btn btn-secondary">UPGRADES</button>
+        <button id="btn-reset-progress" class="btn btn-ghost btn-reset">RESET PROGRESS</button>
         <ul class="legend">
           <li><i class="sw blue"></i>Shoot blue boxes to raise them, then grab them for soldiers</li>
           <li><i class="sw yellow"></i>Shoot yellow boxes to 0 for a weapon upgrade</li>
@@ -94,6 +99,7 @@
           </div>
           <button id="btn-next" class="btn btn-play">NEXT LEVEL</button>
           <button id="btn-win-shop" class="btn btn-secondary">UPGRADES</button>
+          <button id="btn-win-levels" class="btn btn-ghost">LEVELS</button>
         </div>
       </section>
 
@@ -110,8 +116,18 @@
           <p class="tip" id="lose-tip">Tip: grab more blue boxes and upgrade before the boss.</p>
           <button id="btn-retry" class="btn btn-play">RETRY</button>
           <button id="btn-lose-shop" class="btn btn-secondary">UPGRADES</button>
+          <button id="btn-lose-levels" class="btn btn-ghost">LEVELS</button>
         </div>
       </section>
+
+      <div id="confirm-reset" class="confirm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-reset-title">
+        <div class="confirm-card">
+          <h2 id="confirm-reset-title">RESET PROGRESS?</h2>
+          <p>This clears your level, coins, upgrades and stars. You can&rsquo;t undo it.</p>
+          <button id="btn-confirm-reset" class="btn btn-danger">YES, RESET</button>
+          <button id="btn-cancel-reset" class="btn btn-ghost">CANCEL</button>
+        </div>
+      </div>
 
       <section id="screen-shop" class="screen hidden">
         <div class="card shop">
