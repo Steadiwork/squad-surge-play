@@ -1,2 +1,3 @@
-# squad-surge-play
-Squad Surge playable build (static GitHub Pages). No source.
+# Squad Surge (play build)
+
+Static Vite build for GitHub Pages. No source.

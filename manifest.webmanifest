@@ -1,0 +1,16 @@
+{
+  "name": "Squad Surge",
+  "short_name": "Squad Surge",
+  "description": "Steer your squad, grow your army, upgrade your weapons and blast the red horde.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0a9fc4",
+  "theme_color": "#0b6a92",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

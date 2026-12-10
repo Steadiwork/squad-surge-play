@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#3aa0ff"/>
+      <stop offset="0.55" stop-color="#1663d6"/>
+      <stop offset="1" stop-color="#0a2f7a"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe98a"/>
+      <stop offset="0.55" stop-color="#ffc21a"/>
+      <stop offset="1" stop-color="#f29a00"/>
+    </linearGradient>
+    <linearGradient id="helmet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa2ff"/>
+      <stop offset="1" stop-color="#1f5fe0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g opacity="0.09" fill="#ffffff">
+    <path d="M512 720 L380 0 L470 0 Z"/>
+    <path d="M512 720 L560 0 L650 0 Z"/>
+    <path d="M512 720 L760 0 L860 0 Z"/>
+    <path d="M512 720 L160 0 L250 0 Z"/>
+    <path d="M512 720 L1024 120 L1024 220 Z"/>
+    <path d="M512 720 L0 120 L0 220 Z"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 498 L512 270 L762 498" stroke="#9a5600" stroke-width="112" transform="translate(0 18)"/>
+    <path d="M262 498 L512 270 L762 498" stroke="url(#gold)" stroke-width="112"/>
+    <path d="M322 286 L512 116 L702 286" stroke="#9a5600" stroke-width="92" transform="translate(0 16)"/>
+    <path d="M322 286 L512 116 L702 286" stroke="url(#gold)" stroke-width="92"/>
+    <path d="M300 470 L512 280" stroke="#fff6c8" stroke-width="22" opacity="0.6"/>
+  </g>
+  <ellipse cx="512" cy="900" rx="330" ry="44" fill="#061d4d" opacity="0.45"/>
+  <path d="M232 820 A280 280 0 0 1 792 820 Z" fill="#0f3d8a" transform="translate(0 16)"/>
+  <path d="M232 820 A280 280 0 0 1 792 820 Z" fill="url(#helmet)"/>
+  <rect x="196" y="790" width="632" height="88" rx="44" fill="#0f3d8a" transform="translate(0 12)"/>
+  <rect x="196" y="790" width="632" height="88" rx="44" fill="#2a6ff0"/>
+  <rect x="226" y="806" width="572" height="20" rx="10" fill="#7fb6ff" opacity="0.7"/>
+  <path d="M330 760 A200 200 0 0 1 462 588" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round" opacity="0.55"/>
+  <polygon fill="url(#gold)" stroke="#9a5600" stroke-width="10" stroke-linejoin="round"
+    points="512,612 535,672 598,674 548,712 566,774 512,738 458,774 476,712 426,674 489,672"/>
+</svg>

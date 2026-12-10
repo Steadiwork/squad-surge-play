@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Squad Surge" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#0b6a92" />
+    <meta name="description" content="Squad Surge: steer your squad down the bridge, grow your army, upgrade your weapons and blast the red horde." />
+    <title>Squad Surge</title>
+    <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="module" crossorigin src="./assets/index-Ocs56fI6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DLdrB4k4.css">
+  </head>
+  <body class="state-menu">
+    <div id="app">
+      <canvas id="game" aria-label="Squad Surge game view"></canvas>
+      <div id="labels" aria-hidden="true"></div>
+
+      <div id="hud">
+        <div class="hud-top">
+          <div class="pill level-pill">LV <span id="hud-level">1</span></div>
+          <div class="progress only-playing" aria-label="Level progress">
+            <div class="progress-track"><div id="hud-progress" class="progress-fill"></div></div>
+            <div class="progress-boss" title="Final boss"></div>
+          </div>
+          <div class="spacer"></div>
+          <div class="pill coin-pill"><i class="coin"></i><span id="hud-coins">0</span></div>
+          <button id="btn-mute" class="icon-btn" aria-label="Toggle sound">
+            <svg class="ic-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" /><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>
+            <svg class="ic-muted" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" /><path class="wave" d="M16.5 9.5l5 5M21.5 9.5l-5 5" /></svg>
+          </button>
+          <button id="btn-pause" class="icon-btn only-playing" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          </button>
+        </div>
+        <div class="hud-bottom only-playing">
+          <div id="hud-weapon" class="weapon-badge" data-tier="0">PISTOL</div>
+        </div>
+        <div id="hint" class="hint only-playing">
+          <div class="hint-hand"></div>
+          <span>Drag to steer</span>
+        </div>
+        <div id="leak-warn" class="leak-warn" aria-live="assertive">STOP THEM!</div>
+      </div>
+      <div id="leak-flash" class="leak-flash" aria-hidden="true"></div>
+
+      <section id="screen-menu" class="screen">
+        <div class="logo">
+          <img src="./icons/icon-512.png" alt="" width="112" height="112" />
+          <h1><span>SQUAD</span><span class="surge">SURGE</span></h1>
+        </div>
+        <div class="menu-info">
+          <div class="stat"><small>LEVEL</small><b id="menu-level">1</b></div>
+          <div class="stat"><small>COINS</small><b><i class="coin"></i><span id="menu-coins">0</span></b></div>
+        </div>
+        <button id="btn-play" class="btn btn-play">TAP TO PLAY</button>
+        <button id="btn-shop" class="btn btn-secondary">UPGRADES</button>
+        <ul class="legend">
+          <li><i class="sw blue"></i>Shoot blue boxes to raise them, then grab them for soldiers</li>
+          <li><i class="sw yellow"></i>Shoot yellow boxes to 0 for a weapon upgrade</li>
+          <li><i class="sw red"></i>Don&rsquo;t let any red enemy slip past your squad</li>
+        </ul>
+      </section>
+
+      <section id="screen-pause" class="screen hidden">
+        <div class="card">
+          <h2>PAUSED</h2>
+          <button id="btn-resume" class="btn btn-play">RESUME</button>
+          <button id="btn-restart" class="btn btn-secondary">RESTART LEVEL</button>
+          <button id="btn-home" class="btn btn-ghost">MAIN MENU</button>
+        </div>
+      </section>
+
+      <section id="screen-win" class="screen hidden">
+        <div class="card">
+          <h2 class="win-title">LEVEL <span id="win-level">1</span> CLEARED!</h2>
+          <div class="stars">
+            <div class="star" data-i="1"></div>
+            <div class="star big" data-i="2"></div>
+            <div class="star" data-i="3"></div>
+          </div>
+          <div class="result-stats">
+            <div><small>SQUAD</small><b id="win-squad">0</b></div>
+            <div><small>KILLS</small><b id="win-kills">0</b></div>
+            <div><small>COINS</small><b class="gold">+<span id="win-coins">0</span></b></div>
+          </div>
+          <button id="btn-next" class="btn btn-play">NEXT LEVEL</button>
+          <button id="btn-win-shop" class="btn btn-secondary">UPGRADES</button>
+        </div>
+      </section>
+
+      <section id="screen-lose" class="screen hidden">
+        <div class="card lose">
+          <h2 class="lose-title">SQUAD DOWN</h2>
+          <p id="lose-reason" class="reason">Your squad was overrun.</p>
+          <p id="lose-detail" class="lose-detail hidden">A zombie got through!</p>
+          <div class="result-stats">
+            <div><small>LEVEL</small><b id="lose-level">1</b></div>
+            <div><small>KILLS</small><b id="lose-kills">0</b></div>
+            <div><small>COINS</small><b class="gold">+<span id="lose-coins">0</span></b></div>
+          </div>
+          <p class="tip" id="lose-tip">Tip: grab more blue boxes and upgrade before the boss.</p>
+          <button id="btn-retry" class="btn btn-play">RETRY</button>
+          <button id="btn-lose-shop" class="btn btn-secondary">UPGRADES</button>
+        </div>
+      </section>
+
+      <section id="screen-shop" class="screen hidden">
+        <div class="card shop">
+          <h2>UPGRADES</h2>
+          <div class="shop-coins"><i class="coin"></i><span id="shop-coins">0</span></div>
+          <div id="shop-list" class="shop-list"></div>
+          <button id="btn-shop-play" class="btn btn-play">PLAY LEVEL <span id="shop-level">1</span></button>
+          <button id="btn-shop-back" class="btn btn-ghost">BACK</button>
+        </div>
+      </section>
+
+      <div id="fps" class="fps hidden"></div>
+    </div>
+  </body>
+</html>
