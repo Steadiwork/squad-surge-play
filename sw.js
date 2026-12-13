@@ -1,5 +1,5 @@
-/* Squad Surge service worker ss-2ed4866-202612110033 */
-const VERSION = "ss-2ed4866-202612110033";
+/* Squad Surge service worker ss-4033118-202612130107 */
+const VERSION = "ss-4033118-202612130107";
 const ASSET_CACHE = 'ss-assets-' + VERSION;
 
 self.addEventListener('install', (event) => {
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(networkFirst(req));
     return;
   }
-  if (path.includes('/assets/')) {
+  if (path.includes('/assets/') || path.endsWith('.glb')) {
     event.respondWith(cacheFirst(req));
   }
 });
