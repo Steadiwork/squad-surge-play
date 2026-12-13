@@ -1,5 +1,5 @@
-/* Squad Surge service worker ss-8ed399b-202612130133 */
-const VERSION = "ss-8ed399b-202612130133";
+/* Squad Surge service worker ss-13af3d5-202612130252 */
+const VERSION = "ss-13af3d5-202612130252";
 const ASSET_CACHE = 'ss-assets-' + VERSION;
 
 self.addEventListener('install', (event) => {
