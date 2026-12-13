@@ -11,15 +11,15 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#0b6a92" />
     <meta http-equiv="Cache-Control" content="no-cache" />
-    <meta name="squad-surge-build" content="ss-512ad27-202612130453" />
+    <meta name="squad-surge-build" content="ss-5e54292-202612131843" />
     <meta name="description" content="Squad Surge: steer your squad down the bridge, grow your army, upgrade your weapons and blast the red horde." />
     <title>Squad Surge</title>
     <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-BQ-6Zx_C.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ScfzBn2E.css">
+    <script type="module" crossorigin src="./assets/index-DRQYSHVU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BDDMi6hY.css">
   </head>
   <body class="state-menu">
     <div id="app">
@@ -42,6 +42,10 @@
           <button id="btn-pause" class="icon-btn" aria-label="Pause">
             <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
           </button>
+        </div>
+        <div id="hero-bar" class="hero-bar only-playing" aria-label="Hero health">
+          <span id="hero-hp-num">100</span>
+          <div class="hp-track"><div id="hero-hp-fill"></div></div>
         </div>
         <div class="hud-bottom only-playing">
           <div id="hud-weapon" class="weapon-badge" data-tier="0">PISTOL</div>
@@ -68,7 +72,7 @@
           <div id="level-grid" class="level-grid" role="list"></div>
         </div>
         <button id="btn-play" class="btn btn-play">TAP TO PLAY</button>
-        <button id="btn-shop" class="btn btn-secondary">UPGRADES</button>
+        <button id="btn-shop" class="btn btn-secondary">ARMORY</button>
         <button id="btn-reset-progress" class="btn btn-ghost btn-reset">RESET PROGRESS</button>
         <p id="menu-upgrades-lost" class="upgrades-lost hidden" aria-live="polite"></p>
         <p id="build-id" class="build-id" aria-label="Build version"></p>
@@ -104,7 +108,7 @@
             <div><small>COINS</small><b class="gold">+<span id="win-coins">0</span></b></div>
           </div>
           <button id="btn-next" class="btn btn-play">NEXT LEVEL</button>
-          <button id="btn-win-shop" class="btn btn-secondary">UPGRADES</button>
+          <button id="btn-win-shop" class="btn btn-secondary">ARMORY</button>
           <button id="btn-win-levels" class="btn btn-ghost">LEVELS</button>
         </div>
       </section>
@@ -122,7 +126,7 @@
           <p id="lose-upgrades-lost" class="upgrades-lost hidden" aria-live="polite"></p>
           <p class="tip" id="lose-tip">Tip: grab more blue boxes and upgrade before the boss.</p>
           <button id="btn-retry" class="btn btn-play">RETRY</button>
-          <button id="btn-lose-shop" class="btn btn-secondary">UPGRADES</button>
+          <button id="btn-lose-shop" class="btn btn-secondary">ARMORY</button>
           <button id="btn-lose-levels" class="btn btn-ghost">LEVELS</button>
         </div>
       </section>
@@ -138,8 +142,14 @@
 
       <section id="screen-shop" class="screen hidden">
         <div class="card shop">
-          <h2>UPGRADES</h2>
+          <h2>ARMORY</h2>
           <div class="shop-coins"><i class="coin"></i><span id="shop-coins">0</span></div>
+          <div class="armory-tabs" role="tablist">
+            <button type="button" class="armory-tab on" data-tab="weapons">GUNS</button>
+            <button type="button" class="armory-tab" data-tab="armor">ARMOR</button>
+            <button type="button" class="armory-tab" data-tab="skills">SKILLS</button>
+            <button type="button" class="armory-tab" data-tab="power">POWER</button>
+          </div>
           <div id="shop-list" class="shop-list"></div>
           <button id="btn-shop-play" class="btn btn-play">PLAY LEVEL <span id="shop-level">1</span></button>
           <button id="btn-shop-back" class="btn btn-ghost">BACK</button>
